@@ -76,6 +76,30 @@ Work one phase at a time. Discuss significant design decisions before implementa
 - A minimal frontend test and backend check pass.
 - Setup instructions allow another developer to start the application and run tests.
 
+Status: Completed
+
+Completed tasks:
+
+- Initialized Git repository and connected GitHub remote.
+- Initialized React frontend using Vite.
+- Configured Tailwind CSS.
+- Initialized Express backend using JavaScript ES Modules.
+- Configured PostgreSQL 16 using Docker Compose.
+- Configured PostgreSQL connection pooling using pg.
+- Implemented database environment variable validation.
+- Configured node-pg-migrate and verified migration execution.
+- Configured Jest and Supertest.
+- Implemented backend health-check endpoint and tests.
+- Implemented PostgreSQL integration test.
+- Configured Vitest and React Testing Library.
+- Implemented initial frontend automated test.
+- Verified frontend production build.
+- Verified frontend ESLint checks.
+- Created .env.example.
+- Documented project setup and execution instructions in README.md.
+- Configured Git ignore rules for environment files and dependencies.
+
+All Phase 1 frontend and backend verification commands completed successfully.
 ### Phase 2 — Authentication and roles
 
 **Goal:** Support secure registration and login for multiple users and admins.

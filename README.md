@@ -10,7 +10,7 @@ The Event Booking Platform aims to provide a centralized system where users can 
 
 Administrators will be able to create, update, and manage events through a dedicated interface.
 
-The application follows a Modular Monolith architecture with a layered backend structure, a React frontend, and PostgreSQL as the persistent database.
+The application follows a Modular Monolith architecture with a layered backend design, a React frontend, and PostgreSQL as the persistent database.
 
 ## Technology Stack
 
@@ -19,6 +19,9 @@ The application follows a Modular Monolith architecture with a layered backend s
 - JavaScript
 - Vite
 - Tailwind CSS
+- Vitest
+- React Testing Library
+- ESLint
 
 ### Backend
 - Node.js
@@ -36,12 +39,15 @@ The application follows a Modular Monolith architecture with a layered backend s
 ### Testing
 - Jest
 - Supertest
+- Vitest
+- React Testing Library
 
 ### Development Tools
 - Git
 - GitHub
-- ESLint
 - npm
+- VS Code
+- GitHub Copilot
 
 ## Project Structure
 
@@ -67,11 +73,18 @@ Event_Booking/
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.test.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
 │   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+│   ├── vite.config.js
+│   └── package.json
 │
 ├── docs/
+│   ├── implementation.md
+│   └── Introduction.md
+│
 ├── prompts/
 ├── .env.example
 ├── .gitignore
@@ -79,6 +92,8 @@ Event_Booking/
 ├── AGENTS.md
 └── README.md
 ```
+
+The structure above describes the current project foundation. Additional modules, routes, controllers, services, repositories, and components will be introduced as application development progresses.
 
 ## Prerequisites
 
@@ -125,6 +140,8 @@ DB_PASSWORD=replace_with_your_local_password
 
 Do not commit the `.env` file or expose database credentials.
 
+The `.env.example` file contains placeholder values and can safely be committed to the repository.
+
 ### 3. Start PostgreSQL Using Docker
 
 The project uses Docker Compose to run PostgreSQL 16.
@@ -146,6 +163,8 @@ Wait until the PostgreSQL container reports a healthy status.
 The configured host port is `5433`, mapped to PostgreSQL's internal port `5432`.
 
 ### 4. Install Backend Dependencies
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
@@ -171,7 +190,10 @@ npm run migration:create -- create-migration-name
 
 Migrations maintain a version-controlled history of database schema changes.
 
-Each migration defines an `up` operation to apply changes and a `down` operation to reverse changes where possible.
+Each migration defines:
+
+- `up()` - Applies database schema changes.
+- `down()` - Reverses database schema changes where possible.
 
 ### 6. Start the Backend
 
@@ -212,7 +234,7 @@ Expected response:
 
 ### 8. Install Frontend Dependencies
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -256,6 +278,53 @@ Current backend tests cover:
 - PostgreSQL database connectivity.
 - Database identity verification.
 
+### Frontend Tests
+
+The frontend uses Vitest and React Testing Library.
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Run the frontend test suite:
+
+```bash
+npm test
+```
+
+Current frontend tests cover:
+
+- Rendering of the main application component.
+- Verification of the platform name and introduction.
+
+## Build and Code Quality
+
+### Frontend Production Build
+
+Generate an optimized production build:
+
+```bash
+cd frontend
+
+npm run build
+```
+
+### Frontend Linting
+
+Run ESLint to identify potential code quality issues:
+
+```bash
+npm run lint
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
 ## Available Commands
 
 ### Backend Commands
@@ -275,6 +344,7 @@ Current backend tests cover:
 |---|---|
 | `npm install` | Install frontend dependencies |
 | `npm run dev` | Start Vite development server |
+| `npm test` | Run frontend tests |
 | `npm run build` | Generate production build |
 | `npm run lint` | Run ESLint |
 | `npm run preview` | Preview production build |
@@ -291,23 +361,41 @@ Each migration is version-controlled and recorded in the migration tracking tabl
 
 The initial migration workflow has been configured and successfully verified against PostgreSQL.
 
+### Test Database Strategy
+
+The current development database (`event_booking_db`) is used for application development and read-only database integration tests.
+
+A separate test database is deferred until database-writing integration tests are introduced in Phase 2.
+
+Before implementing database-writing tests, a dedicated test database or an equivalent reliable isolation and cleanup strategy will be established to prevent test operations from affecting development data.
+
+A separate PostgreSQL server is not required. A separate database on the existing PostgreSQL instance will be sufficient.
+
 ## Architecture
 
 The application follows a Modular Monolith architecture with a layered backend design.
 
-The backend is organized into separate layers:
+The planned backend layers are:
 
 - Routes: Define API endpoints.
 - Controllers: Handle HTTP requests and responses.
 - Services: Contain application and business logic.
 - Repositories: Handle database operations.
-- Middleware: Handle shared request processing and authentication.
+- Middleware: Handle shared request processing, authentication, and error handling.
 
 The frontend communicates with the backend through REST APIs, while the backend manages persistent data through PostgreSQL.
 
-## Current Development Status
+These application layers will be introduced incrementally as the corresponding features are implemented.
 
-### Completed
+## Development Progress
+
+### Phase 1 - Project Foundation
+
+**Status: Completed**
+
+The initial project foundation has been established and verified.
+
+Completed work:
 
 - Git repository initialized and connected to GitHub.
 - React application initialized using Vite.
@@ -317,59 +405,80 @@ The frontend communicates with the backend through REST APIs, while the backend 
 - Backend PostgreSQL connection pool configured.
 - Environment variable loading configured.
 - Database configuration validation implemented.
+- node-pg-migrate configured and verified.
 - Jest and Supertest configured.
-- Backend health-check endpoint implemented.
+- Backend health-check endpoint implemented and tested.
 - PostgreSQL integration test implemented.
-- Initial database migration workflow configured and verified.
+- Vitest and React Testing Library configured.
+- Initial frontend automated test implemented.
+- Frontend production build verified.
+- Frontend ESLint checks verified.
+- `.env.example` created.
+- README setup instructions documented.
 - Git ignore rules configured to protect environment files and dependencies.
 
-### Remaining Foundation Tasks
+### Phase 2 - Database Schema and Core Backend
 
-- Complete and verify `.env.example`.
-- Finalize README setup instructions.
-- Verify frontend production build and lint commands.
-- Decide whether to add the minimal frontend automated test.
-- Review Phase 1 acceptance criteria.
+Planned work:
 
-### Planned Application Features
+- Design the relational database schema.
+- Define users, events, and bookings entities.
+- Establish primary key and foreign key relationships.
+- Define database constraints and indexes.
+- Create database migrations.
+- Implement the backend module structure.
+- Develop core application functionality using TDD.
 
-- User registration and login.
+## Planned Application Features
+
+### Authentication and Authorization
+- User registration.
+- User login.
 - JWT-based authentication.
 - User and administrator roles.
-- Event creation and management.
-- Upcoming event discovery.
-- Event search and filtering.
-- Ticket booking.
-- Booking history.
-- Booking cancellation.
-- Administrator event management interface.
+- Protected API endpoints.
+
+### Event Management
+- Create events.
+- Update events.
+- Delete events where permitted.
+- Add seats to existing events.
+- View upcoming events.
+- Search and filter events.
+
+### Ticket Booking
+- Book event tickets.
+- Validate ticket availability.
+- Maintain booking history.
+- Cancel bookings subject to business rules.
+- Prevent overbooking through transactional database operations.
+
+### Administration
+- Administrator event management.
+- Event and seat management.
+- Role-based access control.
 
 These features are planned and should not be considered implemented until development and testing are complete.
 
-## My AI Usage
+## AI Usage
 
-### AI Tool
+AI-assisted development tools, including GitHub Copilot in VS Code, are used as development assistants throughout this project.
 
-- GitHub Copilot.
+AI assistance includes:
 
-### How AI Is Used
+- Discussing system architecture and technical design decisions.
+- Understanding implementation approaches and evaluating alternatives.
+- Generating initial code suggestions and boilerplate.
+- Debugging errors and troubleshooting development issues.
+- Reviewing code and identifying potential improvements.
+- Designing test cases and validating application behavior.
+- Preparing technical documentation.
 
-GitHub Copilot is being used to support:
+AI-generated suggestions are reviewed, understood, modified where necessary, and tested before being incorporated into the project.
 
-- Technical discussions and architectural decisions.
-- Implementation planning.
-- Debugging and troubleshooting.
-- Test case development.
-- Code review and improvement.
-- Documentation.
+Technical decisions, implementation changes, and final results are reviewed and validated by me.
 
-AI-generated suggestions are reviewed and validated during development.
-
-Relevant AI prompts and complete conversation records are maintained in the `prompts/` directory as required by the assessment.
-
-### Reflection
-
-So far, GitHub Copilot has helped me clarify requirements, consider architectural trade-offs, plan implementation phases, and review the project setup. This has made the work more structured, while I remain responsible for understanding the decisions and verifying behavior through tests.
+Complete AI conversation records are maintained in the `prompts/` directory as required by the assessment.
 
 ## License
 
